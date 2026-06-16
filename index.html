@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbita — Premium Solar System Telemetry Dashboard</title>
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Core Design Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Deep Cosmic Ambient Effects -->
+  <div class="space-bg"></div>
+  <div class="nebula-overlay"></div>
+  <div class="stars-overlay"></div>
+  
+  <div class="app-layout">
+    <!-- Top Futuristic Telemetry Header -->
+    <header class="dashboard-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 100 100" class="logo-svg">
+            <circle cx="50" cy="50" r="40" stroke="url(#logo-grad)" stroke-width="1.5" fill="none" />
+            <circle cx="50" cy="50" r="25" stroke="rgba(255,255,255,0.1)" stroke-width="1" fill="none" />
+            <circle cx="50" cy="50" r="12" fill="url(#sun-grad)" />
+            <!-- Small Orbiting Node -->
+            <circle cx="50" cy="10" r="4" fill="#00f0ff" class="logo-orbit" />
+            
+            <defs>
+              <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ab3cff" />
+                <stop offset="100%" stop-color="#00f0ff" />
+              </linearGradient>
+              <radialGradient id="sun-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffb800" />
+                <stop offset="100%" stop-color="#ff5500" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ORBITA</h1>
+          <span class="sub-brand">Solar System Telemetry & Catalog</span>
+        </div>
+      </div>
+      
+      <!-- Telemetry Stats Panel -->
+      <div class="header-telemetry">
+        <div class="telemetry-item">
+          <span class="tel-label">SYSTEM STATUS</span>
+          <span class="tel-value status-ok"><span class="status-indicator"></span>NOMINAL</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="tel-label">SOLAR WIND</span>
+          <span class="tel-value" id="solar-wind-speed">427 km/s</span>
+        </div>
+        <div class="telemetry-item hide-mobile">
+          <span class="tel-label">KNOWN MOONS</span>
+          <span class="tel-value">290+</span>
+        </div>
+        <div class="telemetry-item hide-mobile">
+          <span class="tel-label">DECK COORDINATES</span>
+          <span class="tel-value font-mono">0.0001 AU</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      
+      <!-- LEFT COLUMN: Live Target Visualizer -->
+      <section class="visualizer-section">
+        <div class="visualizer-card glass-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-tag">TARGET ANALYSIS</span>
+              <h2 id="viz-planet-name">THE SOLAR SYSTEM</h2>
+            </div>
+            <div class="target-status">
+              <span class="status-tag">ACTIVE SCAN</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Planet Visual Core -->
+          <div class="planet-display-container">
+            <div class="grid-backdrop"></div>
+            <div class="orbit-lines-container">
+              <div class="viz-orbit orbit-1"></div>
+              <div class="viz-orbit orbit-2"></div>
+              <div class="viz-orbit orbit-3"></div>
+            </div>
+            <!-- The physical CSS planet node -->
+            <div class="planet-viewport">
+              <div class="planet-sphere-container">
+                <div class="planet-sphere" id="viz-sphere">
+                  <div class="planet-shadow"></div>
+                </div>
+                <!-- Dynamic Rings Holder -->
+                <div class="planet-rings" id="viz-rings"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Planet Quick-Stats -->
+          <div class="planet-quick-stats">
+            <div class="quick-stat-box">
+              <span class="q-label">CLASSIFICATION</span>
+              <span class="q-val" id="viz-class">Star System Center</span>
+            </div>
+            <div class="quick-stat-box">
+              <span class="q-label">DIAMETER COEFF</span>
+              <span class="q-val" id="viz-diameter">1,392,700 km</span>
+            </div>
+            <div class="quick-stat-box">
+              <span class="q-label">AVG TEMP</span>
+              <span class="q-val" id="viz-temp">5,500 °C</span>
+            </div>
+            <div class="quick-stat-box">
+              <span class="q-label">MOONS COUNT</span>
+              <span class="q-val" id="viz-moons">8 Planets</span>
+            </div>
+          </div>
+
+          <!-- Planet Extended Readout -->
+          <div class="planet-readout-box">
+            <div class="readout-header">
+              <span>ATMOSPHERIC COMPOSITION</span>
+              <span class="font-mono text-cyan" id="viz-composition-total">100%</span>
+            </div>
+            <!-- Dynamic Composition Bars -->
+            <div class="composition-bars" id="viz-composition-bars">
+              <div class="comp-bar-item">
+                <div class="comp-bar-meta"><span>Hydrogen</span><span>73.4%</span></div>
+                <div class="comp-bar-track"><div class="comp-bar-fill" style="width: 73.4%; background: #00f0ff;"></div></div>
+              </div>
+              <div class="comp-bar-item">
+                <div class="comp-bar-meta"><span>Helium</span><span>24.8%</span></div>
+                <div class="comp-bar-track"><div class="comp-bar-fill" style="width: 24.8%; background: #ab3cff;"></div></div>
+              </div>
+              <div class="comp-bar-item">
+                <div class="comp-bar-meta"><span>Oxygen / Others</span><span>1.8%</span></div>
+                <div class="comp-bar-track"><div class="comp-bar-fill" style="width: 1.8%; background: #ffb800;"></div></div>
+              </div>
+            </div>
+            
+            <p class="readout-description" id="viz-description">
+              Select any celestial body from the database table to initialize custom telemetry tracking, surface atmosphere breakdown, and comparative metrics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Database and Grid Table -->
+      <section class="data-section">
+        
+        <!-- Interactive Controls Card -->
+        <div class="controls-card glass-panel">
+          <!-- Search & Filter Controls -->
+          <div class="filters-container">
+            <div class="search-wrapper">
+              <span class="search-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="text" id="planet-search" placeholder="Search celestial bodies... (mass, name, features)" autocomplete="off">
+              <span class="search-kbd">/</span>
+            </div>
+            
+            <div class="category-tabs">
+              <button class="tab-btn active" data-filter="all">ALL</button>
+              <button class="tab-btn" data-filter="terrestrial">TERRESTRIAL</button>
+              <button class="tab-btn" data-filter="gas-giant">GAS GIANTS</button>
+              <button class="tab-btn" data-filter="ice-giant">ICE GIANTS</button>
+              <button class="tab-btn" data-filter="dwarf">DWARF</button>
+            </div>
+          </div>
+
+          <!-- System Overview Alert/Metrics -->
+          <div class="system-mini-stats">
+            <div class="m-stat">
+              <span class="m-val" id="count-total">9</span>
+              <span class="m-lbl">BODIES LISTED</span>
+            </div>
+            <div class="m-stat">
+              <span class="m-val" id="max-moons">82</span>
+              <span class="m-lbl">MAX MOONS (SATURN)</span>
+            </div>
+            <div class="m-stat">
+              <span class="m-val">1.0 AU</span>
+              <span class="m-lbl">HABITABLE DISTANCE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Planetary Telemetry Table Container -->
+        <div class="table-card glass-panel">
+          <div class="table-responsive">
+            <table class="telemetry-table" id="planet-table">
+              <thead>
+                <tr>
+                  <th class="sortable active" data-sort="id">
+                    <span>INDEX</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="sortable" data-sort="name">
+                    <span>NAME</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="sortable" data-sort="distance">
+                    <span>DISTANCE FROM SUN</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="sortable" data-sort="diameter">
+                    <span>DIAMETER</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="sortable" data-sort="moons">
+                    <span>MOONS</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th class="sortable" data-sort="temp">
+                    <span>MEAN TEMP</span>
+                    <span class="sort-indicator"></span>
+                  </th>
+                  <th>
+                    <span>PRIMARY FEATURES</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Dynamically populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="no-results" class="empty-state hidden">
+            <div class="empty-icon">🪐</div>
+            <h3>No Orbitals Found</h3>
+            <p>Refine your telemetry search pattern or change filter classification.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Telemetry Footer -->
+    <footer class="dashboard-footer">
+      <div class="footer-left">
+        <span class="telemetry-pulse"></span>
+        <span class="font-mono">DATAFEED: ACTIVE // DEEP-SPACE NETWORK CONNECTION</span>
+      </div>
+      <div class="footer-right font-mono">
+        <span>© 2026 ORBITA INTERSTELLAR INC.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
